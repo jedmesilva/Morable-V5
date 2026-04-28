@@ -33,48 +33,44 @@ export function WishlistCard({ property, width }: Props) {
         },
       ]}
     >
-      <View style={styles.imageWrap}>
-        <Image source={property.img} style={styles.image} />
-        <LinearGradient
-          colors={["transparent", "rgba(255,255,255,0.95)"]}
-          locations={[0.4, 1]}
-          style={StyleSheet.absoluteFill}
+      <Image source={property.img} style={styles.image} />
+
+      <LinearGradient
+        colors={[
+          "rgba(0,0,0,0)",
+          "rgba(0,0,0,0.15)",
+          "rgba(0,0,0,0.55)",
+          "rgba(0,0,0,0.85)",
+        ]}
+        locations={[0, 0.45, 0.75, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <Pressable
+        onPress={() => setSaved((s) => !s)}
+        hitSlop={6}
+        style={({ pressed }) => [
+          styles.heart,
+          { opacity: pressed ? 0.7 : 1 },
+        ]}
+      >
+        <Ionicons
+          name={saved ? "heart" : "heart-outline"}
+          size={18}
+          color={saved ? heart : colors.textMuted}
         />
-        <Pressable
-          onPress={() => setSaved((s) => !s)}
-          hitSlop={6}
-          style={({ pressed }) => [
-            styles.heart,
-            { opacity: pressed ? 0.7 : 1 },
-          ]}
-        >
-          <Ionicons
-            name={saved ? "heart" : "heart-outline"}
-            size={18}
-            color={saved ? heart : colors.textMuted}
-          />
-        </Pressable>
-      </View>
+      </Pressable>
 
       <View style={styles.body}>
         <View style={styles.bodyLeft}>
-          <Text
-            style={[styles.title, { color: colors.foreground }]}
-            numberOfLines={1}
-          >
+          <Text style={styles.title} numberOfLines={1}>
             {property.name}
           </Text>
-          <Text style={[styles.city, { color: colors.textMuted }]}>
-            {property.city}
-          </Text>
+          <Text style={styles.city}>{property.city}</Text>
         </View>
         <View style={styles.bodyRight}>
-          <Text style={[styles.price, { color: colors.accent }]}>
-            {property.creditsPerDay} cr
-          </Text>
-          <Text style={[styles.priceUnit, { color: colors.textMuted }]}>
-            por dia
-          </Text>
+          <Text style={styles.price}>{property.creditsPerDay} cr</Text>
+          <Text style={styles.priceUnit}>por dia</Text>
         </View>
       </View>
     </Pressable>
@@ -85,10 +81,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 20,
     overflow: "hidden",
-  },
-  imageWrap: {
-    height: 160,
-    overflow: "hidden",
+    height: 240,
     position: "relative",
   },
   image: {
@@ -97,8 +90,8 @@ const styles = StyleSheet.create({
   },
   heart: {
     position: "absolute",
-    top: 10,
-    right: 10,
+    top: 12,
+    right: 12,
     width: 32,
     height: 32,
     borderRadius: 16,
@@ -107,12 +100,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   body: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
     paddingHorizontal: 16,
-    paddingTop: 14,
+    paddingTop: 16,
     paddingBottom: 16,
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
+    alignItems: "flex-end",
+    gap: 10,
   },
   bodyLeft: {
     flex: 1,
@@ -125,18 +123,22 @@ const styles = StyleSheet.create({
     fontSize: 15,
     letterSpacing: -0.3,
     marginBottom: 3,
+    color: "#ffffff",
   },
   city: {
     fontFamily: "DMSans_500Medium",
     fontSize: 12,
+    color: "rgba(255,255,255,0.85)",
   },
   price: {
     fontFamily: "DMSans_700Bold",
     fontSize: 14,
+    color: "#ffffff",
   },
   priceUnit: {
     fontFamily: "DMSans_500Medium",
     fontSize: 10,
+    color: "rgba(255,255,255,0.8)",
     marginTop: 2,
   },
 });
