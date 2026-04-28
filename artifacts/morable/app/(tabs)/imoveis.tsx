@@ -129,8 +129,8 @@ export default function ImoveisScreen() {
 function ListRow({ property }: { property: Property }) {
   const colors = useColors();
   const isRes = property.type === "residencia";
-  const tagBg = isRes ? colors.accent : colors.typeStay;
-  const tagColor = "#ffffff";
+  const tagBg = isRes ? colors.accent : "#ffffff";
+  const tagColor = isRes ? "#ffffff" : colors.foreground;
 
   return (
     <Pressable
