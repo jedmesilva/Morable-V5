@@ -20,7 +20,7 @@ interface Props {
 export function PropertyCard({ property, width }: Props) {
   const colors = useColors();
   const isRes = property.type === "residencia";
-  const tagBg = isRes ? colors.destructive : "#ffffff";
+  const tagBg = isRes ? colors.foreground : "#ffffff";
   const tagColor = isRes ? "#ffffff" : colors.foreground;
 
   return (
