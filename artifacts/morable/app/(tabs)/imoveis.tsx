@@ -4,27 +4,28 @@ import React, { useMemo, useState } from "react";
 import {
   FlatList,
   Image,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PROPERTIES, WISHLIST, type Property } from "@/constants/data";
+import { radii } from "@/constants/radii";
+import { spacing, screenPadding } from "@/constants/spacing";
+import { text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
+import { useTopInset } from "@/hooks/useTopInset";
 
 type Filter = "todos" | "residencia" | "estadia";
 
 const ALL: Property[] = [...PROPERTIES, ...WISHLIST];
+const ROW_HEIGHT = 124;
 
 export default function ImoveisScreen() {
   const colors = useColors();
-  const insets = useSafeAreaInsets();
-  const topPad =
-    Platform.OS === "web" ? Math.max(insets.top, 67) : insets.top + 8;
+  const topPad = useTopInset();
 
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("todos");
@@ -43,10 +44,10 @@ export default function ImoveisScreen() {
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { paddingTop: topPad }]}>
-        <Text style={[styles.eyebrow, { color: colors.mutedForeground }]}>
+        <Text style={[text.eyebrow, { color: colors.mutedForeground }]}>
           Catálogo
         </Text>
-        <Text style={[styles.title, { color: colors.foreground }]}>
+        <Text style={[text.pageTitle, styles.title, { color: colors.foreground }]}>
           Encontre seu próximo lar
         </Text>
 
@@ -65,7 +66,7 @@ export default function ImoveisScreen() {
             onChangeText={setQuery}
             placeholder="Buscar por cidade ou imóvel"
             placeholderTextColor={colors.textMuted}
-            style={[styles.searchInput, { color: colors.foreground }]}
+            style={[text.body, styles.searchInput, { color: colors.foreground }]}
           />
         </View>
 
@@ -93,10 +94,8 @@ export default function ImoveisScreen() {
               >
                 <Text
                   style={[
-                    styles.filterText,
-                    {
-                      color: active ? "#fff" : colors.foreground,
-                    },
+                    text.labelSemi,
+                    { color: active ? colors.onAccent : colors.foreground },
                   ]}
                 >
                   {f.label}
@@ -115,7 +114,7 @@ export default function ImoveisScreen() {
         ListEmptyComponent={
           <View style={styles.empty}>
             <Feather name="search" size={32} color={colors.textMuted} />
-            <Text style={[styles.emptyText, { color: colors.mutedForeground }]}>
+            <Text style={[text.body, { color: colors.mutedForeground }]}>
               Nenhum imóvel encontrado
             </Text>
           </View>
@@ -129,8 +128,8 @@ export default function ImoveisScreen() {
 function ListRow({ property }: { property: Property }) {
   const colors = useColors();
   const isRes = property.type === "residencia";
-  const tagBg = isRes ? colors.foreground : "#ffffff";
-  const tagColor = isRes ? "#ffffff" : colors.foreground;
+  const tagBg = isRes ? colors.foreground : colors.surface;
+  const tagColor = isRes ? colors.onAccent : colors.foreground;
 
   return (
     <Pressable
@@ -145,7 +144,7 @@ function ListRow({ property }: { property: Property }) {
       <View style={rowStyles.imageWrap}>
         <Image source={property.img} style={rowStyles.image} />
         <LinearGradient
-          colors={["transparent", "rgba(0,0,0,0.35)"]}
+          colors={colors.imageOverlaySoft}
           locations={[0.5, 1]}
           style={StyleSheet.absoluteFill}
         />
@@ -157,21 +156,21 @@ function ListRow({ property }: { property: Property }) {
             size={10}
             color={tagColor}
           />
-          <Text style={[rowStyles.tagText, { color: tagColor }]}>
+          <Text style={[text.tagSm, { color: tagColor }]}>
             {isRes ? "Residência" : "Estadia"}
           </Text>
         </View>
-        <Text style={[rowStyles.title, { color: colors.foreground }]}>
+        <Text style={[text.rowTitle, { color: colors.foreground }]}>
           {property.name}
         </Text>
-        <Text style={[rowStyles.city, { color: colors.textMuted }]}>
+        <Text style={[text.caption, { color: colors.textMuted }]}>
           {property.city}
         </Text>
         <View style={rowStyles.priceRow}>
-          <Text style={[rowStyles.price, { color: colors.accent }]}>
+          <Text style={[text.bodyStrong, { color: colors.accent }]}>
             {property.creditsPerDay} cr
           </Text>
-          <Text style={[rowStyles.priceUnit, { color: colors.textMuted }]}>
+          <Text style={[text.micro, { color: colors.textMuted }]}>
             por dia
           </Text>
         </View>
@@ -183,78 +182,59 @@ function ListRow({ property }: { property: Property }) {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   header: {
-    paddingHorizontal: 24,
-    paddingBottom: 16,
-  },
-  eyebrow: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 12,
-    letterSpacing: 0.6,
-    textTransform: "uppercase",
+    paddingHorizontal: screenPadding,
+    paddingBottom: spacing.lg,
   },
   title: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 28,
-    letterSpacing: -0.6,
-    marginTop: 4,
-    marginBottom: 18,
+    marginTop: spacing.xs,
+    marginBottom: spacing.lg + 2,
   },
   search: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: spacing.sm + 2,
     borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 14,
+    borderRadius: radii.md,
+    paddingHorizontal: spacing.md + 2,
+    paddingVertical: spacing.md,
+    marginBottom: spacing.md + 2,
   },
   searchInput: {
     flex: 1,
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 14,
     padding: 0,
   },
   filters: {
     flexDirection: "row",
-    gap: 8,
+    gap: spacing.sm,
   },
   filterPill: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 99,
+    paddingHorizontal: spacing.md + 2,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.pill,
     borderWidth: 1,
   },
-  filterText: {
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 13,
-  },
   list: {
-    paddingHorizontal: 24,
-    paddingTop: 8,
-    paddingBottom: 32,
-    gap: 14,
+    paddingHorizontal: screenPadding,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.xxxl,
+    gap: spacing.md + 2,
   },
   empty: {
     alignItems: "center",
-    gap: 10,
+    gap: spacing.sm + 2,
     paddingVertical: 60,
-  },
-  emptyText: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 14,
   },
 });
 
 const rowStyles = StyleSheet.create({
   card: {
     flexDirection: "row",
-    borderRadius: 20,
+    borderRadius: radii.xxl,
     overflow: "hidden",
-    height: 124,
+    height: ROW_HEIGHT,
   },
   imageWrap: {
-    width: 124,
+    width: ROW_HEIGHT,
     height: "100%",
   },
   image: {
@@ -263,45 +243,24 @@ const rowStyles = StyleSheet.create({
   },
   body: {
     flex: 1,
-    padding: 14,
+    padding: spacing.md + 2,
     justifyContent: "center",
-    gap: 4,
+    gap: spacing.xs,
   },
   tag: {
     alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
-    paddingHorizontal: 8,
+    gap: spacing.xs,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 3,
-    borderRadius: 99,
-    marginBottom: 4,
-  },
-  tagText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 10,
-  },
-  title: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 16,
-    letterSpacing: -0.3,
-  },
-  city: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 12,
+    borderRadius: radii.pill,
+    marginBottom: spacing.xs,
   },
   priceRow: {
     flexDirection: "row",
     alignItems: "baseline",
     gap: 5,
-    marginTop: 4,
-  },
-  price: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 14,
-  },
-  priceUnit: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 11,
+    marginTop: spacing.xs,
   },
 });

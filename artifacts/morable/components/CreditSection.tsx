@@ -9,6 +9,9 @@ import {
 } from "react-native";
 
 import { PLAN, PROPERTIES } from "@/constants/data";
+import { radii } from "@/constants/radii";
+import { spacing, screenPadding } from "@/constants/spacing";
+import { fontFamily, text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
 
 function formatNumber(n: number) {
@@ -26,17 +29,13 @@ export function CreditSection() {
 
   const accentColor = isLow ? colors.destructiveSoft : colors.accent;
   const accentBg = isLow ? colors.destructiveBg : colors.accentBg;
-  const accentBorder = isLow
-    ? colors.destructiveBorder
-    : colors.accentBorder;
-  const barGradient: readonly [string, string] = isLow
-    ? ["#d63a1a", "#e05a30"]
-    : ["#2a2a28", "#5a5a55"];
+  const accentBorder = isLow ? colors.destructiveBorder : colors.accentBorder;
+  const barGradient = isLow ? colors.barFillAlert : colors.barFillStrong;
 
   return (
     <View style={styles.wrap}>
       <View style={styles.headerRow}>
-        <Text style={[styles.label, { color: colors.mutedForeground }]}>
+        <Text style={[text.label, { color: colors.mutedForeground }]}>
           Saldo de créditos
         </Text>
         <View style={styles.headerRight}>
@@ -46,14 +45,14 @@ export function CreditSection() {
               { backgroundColor: accentBg, borderColor: accentBorder },
             ]}
           >
-            <Text style={[styles.planChipText, { color: colors.accent }]}>
+            <Text style={[text.tag, { color: colors.accent }]}>
               {PLAN.name}
             </Text>
           </View>
           <Pressable
             onPress={() => setVisible((v) => !v)}
-            hitSlop={8}
-            style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1, padding: 4 })}
+            hitSlop={spacing.sm}
+            style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1, padding: spacing.xs })}
           >
             <Feather
               name={visible ? "eye" : "eye-off"}
@@ -65,21 +64,12 @@ export function CreditSection() {
       </View>
 
       <View style={styles.balanceRow}>
-        {visible ? (
-          <Text style={[styles.balance, { color: accentColor }]}>
-            {formatNumber(PLAN.balance)}
-            <Text style={[styles.balanceUnit, { color: colors.textMuted }]}>
-              {"  "}cr
-            </Text>
+        <Text style={[text.display, { color: accentColor }]}>
+          {visible ? formatNumber(PLAN.balance) : "••••"}
+          <Text style={[text.balanceUnit, { color: colors.textMuted }]}>
+            {"  "}cr
           </Text>
-        ) : (
-          <Text style={[styles.balance, { color: accentColor }]}>
-            ••••
-            <Text style={[styles.balanceUnit, { color: colors.textMuted }]}>
-              {"  "}cr
-            </Text>
-          </Text>
-        )}
+        </Text>
       </View>
 
       <View style={[styles.barTrack, { backgroundColor: colors.muted }]}>
@@ -94,15 +84,15 @@ export function CreditSection() {
       <View style={styles.metaRow}>
         <View style={styles.metaLeft}>
           <Feather name="clock" size={12} color={accentColor} />
-          <Text style={[styles.metaStrong, { color: accentColor }]}>
+          <Text style={[text.labelStrong, { color: accentColor }]}>
             {visible ? `~${daysLeft} dias` : "~•• dias"}
           </Text>
-          <Text style={[styles.metaSoft, { color: colors.textMuted }]}>
+          <Text style={[text.caption, { color: colors.textMuted }]}>
             {" · "}
             {totalPerDay} cr/dia
           </Text>
         </View>
-        <Text style={[styles.metaSoft, { color: colors.textMuted }]}>
+        <Text style={[text.caption, { color: colors.textMuted }]}>
           Renova {PLAN.renewalDate}
         </Text>
       </View>
@@ -123,13 +113,13 @@ export function CreditSection() {
               size={14}
               color={colors.destructiveSoft}
             />
-            <Text style={[styles.lowTitle, { color: colors.destructiveSoft }]}>
+            <Text style={[text.labelStrong, { color: colors.destructiveSoft }]}>
               Saldo baixo
             </Text>
           </View>
-          <Text style={[styles.lowText, { color: colors.mutedForeground }]}>
+          <Text style={[text.helper, styles.lowText, { color: colors.mutedForeground }]}>
             Seu saldo cobre apenas{" "}
-            <Text style={{ color: colors.foreground, fontFamily: "PlusJakartaSans_700Bold" }}>
+            <Text style={{ color: colors.foreground, fontFamily: fontFamily.bold }}>
               {daysLeft} dias
             </Text>{" "}
             de uso.
@@ -144,7 +134,9 @@ export function CreditSection() {
                 },
               ]}
             >
-              <Text style={styles.lowBtnPrimaryText}>Adicionar créditos</Text>
+              <Text style={[text.labelStrong, { color: colors.onAccent }]}>
+                Adicionar créditos
+              </Text>
             </Pressable>
             <Pressable
               style={({ pressed }) => [
@@ -156,12 +148,7 @@ export function CreditSection() {
                 },
               ]}
             >
-              <Text
-                style={[
-                  styles.lowBtnGhostText,
-                  { color: colors.destructiveSoft },
-                ]}
-              >
+              <Text style={[text.labelStrong, { color: colors.destructiveSoft }]}>
                 Ver opções
               </Text>
             </Pressable>
@@ -179,8 +166,10 @@ export function CreditSection() {
             },
           ]}
         >
-          <Feather name="plus" size={15} color="#fff" />
-          <Text style={styles.btnPrimaryText}>Adicionar créditos</Text>
+          <Feather name="plus" size={15} color={colors.onAccent} />
+          <Text style={[text.labelStrong, { color: colors.onAccent }]}>
+            Adicionar créditos
+          </Text>
         </Pressable>
         <Pressable
           style={({ pressed }) => [
@@ -193,7 +182,7 @@ export function CreditSection() {
           ]}
         >
           <Feather name="layers" size={15} color={colors.foreground} />
-          <Text style={[styles.btnGhostText, { color: colors.foreground }]}>
+          <Text style={[text.labelSemi, { color: colors.foreground }]}>
             Meu plano
           </Text>
         </Pressable>
@@ -204,17 +193,13 @@ export function CreditSection() {
 
 const styles = StyleSheet.create({
   wrap: {
-    paddingHorizontal: 24,
+    paddingHorizontal: screenPadding,
   },
   headerRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 6,
-  },
-  label: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 13,
   },
   headerRight: {
     flexDirection: "row",
@@ -224,108 +209,69 @@ const styles = StyleSheet.create({
   planChip: {
     paddingHorizontal: 9,
     paddingVertical: 3,
-    borderRadius: 99,
+    borderRadius: radii.pill,
     borderWidth: 1,
   },
-  planChipText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 11,
-  },
   balanceRow: {
-    marginBottom: 14,
-  },
-  balance: {
-    fontFamily: "PlusJakartaSans_800ExtraBold",
-    fontSize: 56,
-    letterSpacing: -2,
-    lineHeight: 60,
-  },
-  balanceUnit: {
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 18,
-    letterSpacing: -0.2,
+    marginBottom: spacing.md + 2,
   },
   barTrack: {
     height: 6,
-    borderRadius: 99,
+    borderRadius: radii.pill,
     overflow: "hidden",
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   barFill: {
     height: "100%",
-    borderRadius: 99,
+    borderRadius: radii.pill,
   },
   metaRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 16,
+    marginBottom: spacing.lg,
   },
   metaLeft: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
   },
-  metaStrong: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 13,
-  },
-  metaSoft: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 12,
-  },
   lowBanner: {
-    borderRadius: 16,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    marginBottom: 16,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md + 2,
+    marginBottom: spacing.lg,
   },
   lowHeader: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.sm,
     marginBottom: 6,
   },
-  lowTitle: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 13,
-  },
   lowText: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 13,
-    lineHeight: 20,
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   lowActions: {
     flexDirection: "row",
-    gap: 8,
+    gap: spacing.sm,
   },
   lowBtnPrimary: {
     flex: 1,
-    borderRadius: 10,
-    paddingVertical: 10,
+    borderRadius: radii.sm,
+    paddingVertical: spacing.sm + 2,
     alignItems: "center",
-  },
-  lowBtnPrimaryText: {
-    color: "#fff",
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 13,
   },
   lowBtnGhost: {
     flex: 1,
-    borderRadius: 10,
-    paddingVertical: 10,
+    borderRadius: radii.sm,
+    paddingVertical: spacing.sm + 2,
     alignItems: "center",
     borderWidth: 1,
   },
-  lowBtnGhostText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 13,
-  },
   actions: {
     flexDirection: "row",
-    gap: 10,
+    gap: spacing.sm + 2,
   },
   btnPrimary: {
     flex: 1,
@@ -333,13 +279,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
-    borderRadius: 14,
+    borderRadius: radii.md,
     paddingVertical: 13,
-  },
-  btnPrimaryText: {
-    color: "#fff",
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 13,
   },
   btnGhost: {
     flex: 1,
@@ -347,12 +288,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 7,
-    borderRadius: 14,
+    borderRadius: radii.md,
     paddingVertical: 13,
     borderWidth: 1,
-  },
-  btnGhostText: {
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 13,
   },
 });

@@ -10,6 +10,9 @@ import {
 } from "react-native";
 
 import type { Property } from "@/constants/data";
+import { radii } from "@/constants/radii";
+import { spacing } from "@/constants/spacing";
+import { text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
 
 interface Props {
@@ -17,11 +20,13 @@ interface Props {
   width: number;
 }
 
+const CARD_HEIGHT = 320;
+
 export function PropertyCard({ property, width }: Props) {
   const colors = useColors();
   const isRes = property.type === "residencia";
-  const tagBg = isRes ? colors.foreground : "#ffffff";
-  const tagColor = isRes ? "#ffffff" : colors.foreground;
+  const tagBg = isRes ? colors.foreground : colors.surface;
+  const tagColor = isRes ? colors.onAccent : colors.foreground;
 
   return (
     <Pressable
@@ -37,13 +42,8 @@ export function PropertyCard({ property, width }: Props) {
       <Image source={property.img} style={styles.image} />
 
       <LinearGradient
-        colors={[
-          "rgba(0,0,0,0)",
-          "rgba(0,0,0,0.15)",
-          "rgba(0,0,0,0.55)",
-          "rgba(0,0,0,0.85)",
-        ]}
-        locations={[0, 0.45, 0.75, 1]}
+        colors={colors.imageOverlay}
+        locations={colors.imageOverlayLocations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -53,21 +53,30 @@ export function PropertyCard({ property, width }: Props) {
           size={11}
           color={tagColor}
         />
-        <Text style={[styles.tagText, { color: tagColor }]}>
+        <Text style={[text.tag, { color: tagColor }]}>
           {isRes ? "Residência" : "Estadia"}
         </Text>
       </View>
 
       <View style={styles.body}>
         <View style={styles.bodyLeft}>
-          <Text style={styles.title} numberOfLines={1}>
+          <Text
+            style={[text.cardTitle, styles.titleSpacing, { color: colors.onImage }]}
+            numberOfLines={1}
+          >
             {property.name}
           </Text>
-          <Text style={styles.city}>{property.city}</Text>
+          <Text style={[text.label, { color: colors.onImageSoft }]}>
+            {property.city}
+          </Text>
         </View>
         <View style={styles.bodyRight}>
-          <Text style={styles.price}>{property.creditsPerDay} créditos</Text>
-          <Text style={styles.priceUnit}>por dia</Text>
+          <Text style={[text.priceMd, { color: colors.onImage }]}>
+            {property.creditsPerDay} créditos
+          </Text>
+          <Text style={[text.micro, styles.priceUnit, { color: colors.onImageMuted }]}>
+            por dia
+          </Text>
         </View>
       </View>
     </Pressable>
@@ -76,9 +85,9 @@ export function PropertyCard({ property, width }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 24,
+    borderRadius: radii.xxxl,
     overflow: "hidden",
-    height: 320,
+    height: CARD_HEIGHT,
     position: "relative",
   },
   image: {
@@ -87,31 +96,27 @@ const styles = StyleSheet.create({
   },
   tag: {
     position: "absolute",
-    top: 14,
-    left: 14,
+    top: spacing.md + 2,
+    left: spacing.md + 2,
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 99,
-  },
-  tagText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 11,
+    paddingHorizontal: spacing.sm + 2,
+    paddingVertical: spacing.xs,
+    borderRadius: radii.pill,
   },
   body: {
     position: "absolute",
     left: 0,
     right: 0,
     bottom: 0,
-    paddingHorizontal: 18,
-    paddingTop: 18,
-    paddingBottom: 20,
+    paddingHorizontal: spacing.lg + 2,
+    paddingTop: spacing.lg + 2,
+    paddingBottom: spacing.xl,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-end",
-    gap: 12,
+    gap: spacing.md,
   },
   bodyLeft: {
     flex: 1,
@@ -119,27 +124,10 @@ const styles = StyleSheet.create({
   bodyRight: {
     alignItems: "flex-end",
   },
-  title: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 18,
-    letterSpacing: -0.3,
+  titleSpacing: {
     marginBottom: 3,
-    color: "#ffffff",
-  },
-  city: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 13,
-    color: "rgba(255,255,255,0.85)",
-  },
-  price: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 15,
-    color: "#ffffff",
   },
   priceUnit: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 11,
-    color: "rgba(255,255,255,0.8)",
     marginTop: 2,
   },
 });

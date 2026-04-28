@@ -2,17 +2,19 @@ import { Feather } from "@expo/vector-icons";
 import React from "react";
 import {
   Image,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PLAN, PROPERTIES, USER } from "@/constants/data";
+import { radii } from "@/constants/radii";
+import { spacing, screenPadding } from "@/constants/spacing";
+import { text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
+import { useTopInset } from "@/hooks/useTopInset";
 
 interface MenuItem {
   id: string;
@@ -48,11 +50,12 @@ const MENU_GROUPS: { title: string; items: MenuItem[] }[] = [
   },
 ];
 
+const AVATAR_SIZE = 88;
+const MENU_ICON_SIZE = 32;
+
 export default function PerfilScreen() {
   const colors = useColors();
-  const insets = useSafeAreaInsets();
-  const topPad =
-    Platform.OS === "web" ? Math.max(insets.top, 67) : insets.top + 8;
+  const topPad = useTopInset();
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
@@ -62,17 +65,14 @@ export default function PerfilScreen() {
       >
         <View style={styles.profileHero}>
           <View
-            style={[
-              styles.avatarRing,
-              { borderColor: colors.accentBorder },
-            ]}
+            style={[styles.avatarRing, { borderColor: colors.accentBorder }]}
           >
             <Image source={USER.avatar} style={styles.avatar} />
           </View>
-          <Text style={[styles.name, { color: colors.foreground }]}>
+          <Text style={[text.greeting, { color: colors.foreground }]}>
             {USER.name}
           </Text>
-          <Text style={[styles.email, { color: colors.mutedForeground }]}>
+          <Text style={[text.label, styles.email, { color: colors.mutedForeground }]}>
             {USER.email}
           </Text>
           <View
@@ -85,7 +85,7 @@ export default function PerfilScreen() {
             ]}
           >
             <Feather name="layers" size={12} color={colors.accent} />
-            <Text style={[styles.planChipText, { color: colors.accent }]}>
+            <Text style={[text.captionStrong, { color: colors.accent }]}>
               Plano {PLAN.name}
             </Text>
           </View>
@@ -93,18 +93,18 @@ export default function PerfilScreen() {
 
         <View style={styles.statsRow}>
           <View style={[styles.statCard, { backgroundColor: colors.surface }]}>
-            <Text style={[styles.statNumber, { color: colors.foreground }]}>
+            <Text style={[text.statNumber, { color: colors.foreground }]}>
               {PROPERTIES.length}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
+            <Text style={[text.caption, styles.statLabel, { color: colors.mutedForeground }]}>
               Imóveis ativos
             </Text>
           </View>
           <View style={[styles.statCard, { backgroundColor: colors.surface }]}>
-            <Text style={[styles.statNumber, { color: colors.foreground }]}>
+            <Text style={[text.statNumber, { color: colors.foreground }]}>
               {PLAN.balance.toLocaleString("pt-BR")}
             </Text>
-            <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
+            <Text style={[text.caption, styles.statLabel, { color: colors.mutedForeground }]}>
               Créditos disponíveis
             </Text>
           </View>
@@ -112,7 +112,7 @@ export default function PerfilScreen() {
 
         {MENU_GROUPS.map((group) => (
           <View key={group.title} style={styles.group}>
-            <Text style={[styles.groupTitle, { color: colors.mutedForeground }]}>
+            <Text style={[text.groupTitle, styles.groupTitle, { color: colors.mutedForeground }]}>
               {group.title}
             </Text>
             <View
@@ -152,17 +152,12 @@ export default function PerfilScreen() {
                     />
                   </View>
                   <Text
-                    style={[styles.menuLabel, { color: colors.foreground }]}
+                    style={[text.menuLabel, styles.menuLabel, { color: colors.foreground }]}
                   >
                     {item.label}
                   </Text>
                   {item.meta && (
-                    <Text
-                      style={[
-                        styles.menuMeta,
-                        { color: colors.textMuted },
-                      ]}
-                    >
+                    <Text style={[text.label, styles.menuMeta, { color: colors.textMuted }]}>
                       {item.meta}
                     </Text>
                   )}
@@ -188,14 +183,12 @@ export default function PerfilScreen() {
           ]}
         >
           <Feather name="log-out" size={16} color={colors.destructiveSoft} />
-          <Text
-            style={[styles.logoutText, { color: colors.destructiveSoft }]}
-          >
+          <Text style={[text.buttonLg, { color: colors.destructiveSoft }]}>
             Sair da conta
           </Text>
         </Pressable>
 
-        <Text style={[styles.version, { color: colors.textMuted }]}>
+        <Text style={[text.caption, styles.version, { color: colors.textMuted }]}>
           Morable · v1.0.0
         </Text>
       </ScrollView>
@@ -206,129 +199,97 @@ export default function PerfilScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: {
-    paddingHorizontal: 24,
-    paddingBottom: 32,
+    paddingHorizontal: screenPadding,
+    paddingBottom: spacing.xxxl,
   },
   profileHero: {
     alignItems: "center",
-    paddingVertical: 16,
+    paddingVertical: spacing.lg,
   },
   avatarRing: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
+    width: AVATAR_SIZE,
+    height: AVATAR_SIZE,
+    borderRadius: AVATAR_SIZE / 2,
     borderWidth: 2,
     padding: 3,
-    marginBottom: 12,
+    marginBottom: spacing.md,
   },
   avatar: {
     width: "100%",
     height: "100%",
-    borderRadius: 40,
-  },
-  name: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 22,
-    letterSpacing: -0.4,
+    borderRadius: AVATAR_SIZE / 2 - 4,
   },
   email: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 13,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
   planChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    marginTop: 10,
-    paddingHorizontal: 12,
+    marginTop: spacing.sm + 2,
+    paddingHorizontal: spacing.md,
     paddingVertical: 5,
-    borderRadius: 99,
+    borderRadius: radii.pill,
     borderWidth: 1,
-  },
-  planChipText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 12,
   },
   statsRow: {
     flexDirection: "row",
-    gap: 10,
+    gap: spacing.sm + 2,
     marginTop: 22,
-    marginBottom: 8,
+    marginBottom: spacing.sm,
   },
   statCard: {
     flex: 1,
-    borderRadius: 18,
-    padding: 16,
-  },
-  statNumber: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 24,
-    letterSpacing: -0.6,
+    borderRadius: radii.xl,
+    padding: spacing.lg,
   },
   statLabel: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 12,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
   group: {
     marginTop: 22,
   },
   groupTitle: {
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 11,
-    letterSpacing: 0.8,
-    textTransform: "uppercase",
-    marginBottom: 10,
-    paddingHorizontal: 4,
+    marginBottom: spacing.sm + 2,
+    paddingHorizontal: spacing.xs,
   },
   groupCard: {
-    borderRadius: 18,
+    borderRadius: radii.xl,
     borderWidth: StyleSheet.hairlineWidth,
     overflow: "hidden",
   },
   menuItem: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    gap: 12,
+    paddingHorizontal: spacing.md + 2,
+    paddingVertical: spacing.md + 2,
+    gap: spacing.md,
   },
   menuIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
+    width: MENU_ICON_SIZE,
+    height: MENU_ICON_SIZE,
+    borderRadius: radii.sm,
     alignItems: "center",
     justifyContent: "center",
   },
   menuLabel: {
     flex: 1,
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 14,
   },
   menuMeta: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 13,
-    marginRight: 4,
+    marginRight: spacing.xs,
   },
   logout: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
-    marginTop: 24,
-    paddingVertical: 14,
-    borderRadius: 14,
+    gap: spacing.sm,
+    marginTop: spacing.xxl,
+    paddingVertical: spacing.md + 2,
+    borderRadius: radii.md,
     borderWidth: 1,
-  },
-  logoutText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 14,
   },
   version: {
     textAlign: "center",
-    marginTop: 18,
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 12,
+    marginTop: spacing.lg + 2,
   },
 });

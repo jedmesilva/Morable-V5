@@ -3,6 +3,7 @@ import { Tabs } from "expo-router";
 import React from "react";
 import { Platform, StyleSheet, View } from "react-native";
 
+import { text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
 
 export default function TabLayout() {
@@ -16,10 +17,7 @@ export default function TabLayout() {
         tabBarInactiveTintColor: colors.mutedForeground,
         headerShown: false,
         tabBarLabelStyle: {
-          fontFamily: "PlusJakartaSans_600SemiBold",
-          fontSize: 10,
-          letterSpacing: 0.3,
-          textTransform: "uppercase",
+          ...text.tabBarLabel,
           marginTop: 2,
         },
         tabBarStyle: {

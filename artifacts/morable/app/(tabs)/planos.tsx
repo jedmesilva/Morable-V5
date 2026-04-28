@@ -1,23 +1,23 @@
 import { Feather } from "@expo/vector-icons";
 import React, { useState } from "react";
 import {
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PLAN, PLAN_OPTIONS } from "@/constants/data";
+import { radii } from "@/constants/radii";
+import { spacing, screenPadding } from "@/constants/spacing";
+import { text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
+import { useTopInset } from "@/hooks/useTopInset";
 
 export default function PlanosScreen() {
   const colors = useColors();
-  const insets = useSafeAreaInsets();
-  const topPad =
-    Platform.OS === "web" ? Math.max(insets.top, 67) : insets.top + 8;
+  const topPad = useTopInset();
 
   const [selected, setSelected] = useState(PLAN.name);
 
@@ -27,13 +27,13 @@ export default function PlanosScreen() {
         contentContainerStyle={[styles.scroll, { paddingTop: topPad }]}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={[styles.eyebrow, { color: colors.mutedForeground }]}>
+        <Text style={[text.eyebrow, { color: colors.mutedForeground }]}>
           Assinatura
         </Text>
-        <Text style={[styles.title, { color: colors.foreground }]}>
+        <Text style={[text.pageTitle, styles.title, { color: colors.foreground }]}>
           Escolha o plano ideal
         </Text>
-        <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
+        <Text style={[text.body, styles.subtitle, { color: colors.mutedForeground }]}>
           Créditos mensais para morar onde quiser, sem aluguel tradicional.
         </Text>
 
@@ -42,6 +42,11 @@ export default function PlanosScreen() {
             const isCurrent = p.name === PLAN.name;
             const isSelected = selected === p.name;
             const isDark = p.highlight;
+            const headlineColor = isDark ? colors.onAccent : colors.foreground;
+            const subTextColor = isDark
+              ? colors.onAccentSoft
+              : colors.mutedForeground;
+            const mutedColor = isDark ? colors.onAccentMuted : colors.textMuted;
 
             return (
               <Pressable
@@ -62,18 +67,17 @@ export default function PlanosScreen() {
                 ]}
               >
                 {p.highlight && (
-                  <View style={styles.popularChip}>
-                    <Text style={styles.popularText}>Mais escolhido</Text>
+                  <View
+                    style={[styles.popularChip, { backgroundColor: colors.surface }]}
+                  >
+                    <Text style={[text.tag, { color: colors.foreground }]}>
+                      Mais escolhido
+                    </Text>
                   </View>
                 )}
 
                 <View style={styles.cardHeader}>
-                  <Text
-                    style={[
-                      styles.planName,
-                      { color: isDark ? "#fff" : colors.foreground },
-                    ]}
-                  >
+                  <Text style={[text.planName, { color: headlineColor }]}>
                     {p.name}
                   </Text>
                   {isCurrent && (
@@ -82,15 +86,15 @@ export default function PlanosScreen() {
                         styles.currentChip,
                         {
                           backgroundColor: isDark
-                            ? "rgba(255,255,255,0.15)"
+                            ? colors.onAccentDivider
                             : colors.accentBg,
                         },
                       ]}
                     >
                       <Text
                         style={[
-                          styles.currentChipText,
-                          { color: isDark ? "#fff" : colors.accent },
+                          text.tag,
+                          { color: isDark ? colors.onAccent : colors.accent },
                         ]}
                       >
                         Atual
@@ -100,54 +104,27 @@ export default function PlanosScreen() {
                 </View>
 
                 <View style={styles.priceRow}>
-                  <Text
-                    style={[
-                      styles.priceCurrency,
-                      {
-                        color: isDark
-                          ? "rgba(255,255,255,0.7)"
-                          : colors.textMuted,
-                      },
-                    ]}
-                  >
-                    R$
-                  </Text>
-                  <Text
-                    style={[
-                      styles.price,
-                      { color: isDark ? "#fff" : colors.foreground },
-                    ]}
-                  >
+                  <Text style={[text.body, { color: mutedColor }]}>R$</Text>
+                  <Text style={[text.priceXL, { color: headlineColor }]}>
                     {p.pricePerMonth.toLocaleString("pt-BR")}
                   </Text>
-                  <Text
-                    style={[
-                      styles.priceCadence,
-                      {
-                        color: isDark
-                          ? "rgba(255,255,255,0.7)"
-                          : colors.textMuted,
-                      },
-                    ]}
-                  >
-                    /mês
-                  </Text>
+                  <Text style={[text.body, { color: mutedColor }]}>/mês</Text>
                 </View>
 
-                <Text
-                  style={[
-                    styles.credits,
-                    {
-                      color: isDark
-                        ? "rgba(255,255,255,0.85)"
-                        : colors.mutedForeground,
-                    },
-                  ]}
-                >
+                <Text style={[text.label, styles.credits, { color: subTextColor }]}>
                   {p.credits.toLocaleString("pt-BR")} créditos / mês
                 </Text>
 
-                <View style={styles.divider} />
+                <View
+                  style={[
+                    styles.divider,
+                    {
+                      backgroundColor: isDark
+                        ? colors.onAccentDivider
+                        : colors.border,
+                    },
+                  ]}
+                />
 
                 <View style={styles.features}>
                   {p.features.map((f) => (
@@ -155,16 +132,13 @@ export default function PlanosScreen() {
                       <Feather
                         name="check"
                         size={14}
-                        color={isDark ? "#fff" : colors.accent}
+                        color={isDark ? colors.onAccent : colors.accent}
                       />
                       <Text
                         style={[
+                          text.label,
                           styles.featureText,
-                          {
-                            color: isDark
-                              ? "rgba(255,255,255,0.9)"
-                              : colors.foreground,
-                          },
+                          { color: headlineColor },
                         ]}
                       >
                         {f}
@@ -186,15 +160,15 @@ export default function PlanosScreen() {
             },
           ]}
         >
-          <Text style={styles.ctaText}>
+          <Text style={[text.buttonLg, { color: colors.onAccent }]}>
             {selected === PLAN.name
               ? "Gerenciar plano atual"
               : `Mudar para ${selected}`}
           </Text>
-          <Feather name="arrow-right" size={16} color="#fff" />
+          <Feather name="arrow-right" size={16} color={colors.onAccent} />
         </Pressable>
 
-        <View style={{ height: 24 }} />
+        <View style={{ height: spacing.xxl }} />
       </ScrollView>
     </View>
   );
@@ -203,33 +177,22 @@ export default function PlanosScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: {
-    paddingHorizontal: 24,
-    paddingBottom: 32,
-  },
-  eyebrow: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 12,
-    letterSpacing: 0.6,
-    textTransform: "uppercase",
+    paddingHorizontal: screenPadding,
+    paddingBottom: spacing.xxxl,
   },
   title: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 28,
-    letterSpacing: -0.6,
-    marginTop: 4,
+    marginTop: spacing.xs,
   },
   subtitle: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 14,
     lineHeight: 21,
-    marginTop: 8,
-    marginBottom: 24,
+    marginTop: spacing.sm,
+    marginBottom: spacing.xxl,
   },
   list: {
-    gap: 14,
+    gap: spacing.md + 2,
   },
   card: {
-    borderRadius: 24,
+    borderRadius: radii.xxxl,
     padding: 22,
     position: "relative",
   },
@@ -237,93 +200,52 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: -10,
     right: 22,
-    backgroundColor: "#fff",
-    paddingHorizontal: 12,
+    paddingHorizontal: spacing.md,
     paddingVertical: 5,
-    borderRadius: 99,
-  },
-  popularText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 11,
-    color: "#1a1a18",
-    letterSpacing: 0.3,
+    borderRadius: radii.pill,
   },
   cardHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 14,
-  },
-  planName: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 20,
-    letterSpacing: -0.4,
+    marginBottom: spacing.md + 2,
   },
   currentChip: {
-    paddingHorizontal: 10,
+    paddingHorizontal: spacing.sm + 2,
     paddingVertical: 3,
-    borderRadius: 99,
-  },
-  currentChipText: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 11,
-    letterSpacing: 0.3,
-    textTransform: "uppercase",
+    borderRadius: radii.pill,
   },
   priceRow: {
     flexDirection: "row",
     alignItems: "baseline",
-    gap: 4,
-  },
-  priceCurrency: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 14,
-  },
-  price: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 38,
-    letterSpacing: -1.2,
-  },
-  priceCadence: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 14,
+    gap: spacing.xs,
   },
   credits: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 13,
     marginTop: 6,
   },
   divider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: "rgba(255,255,255,0.15)",
-    marginVertical: 16,
+    marginVertical: spacing.lg,
     opacity: 0.4,
   },
   features: {
-    gap: 10,
+    gap: spacing.sm + 2,
   },
   feature: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.sm,
   },
   featureText: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 13,
     flex: 1,
   },
   cta: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
-    borderRadius: 16,
-    paddingVertical: 16,
-    marginTop: 24,
-  },
-  ctaText: {
-    color: "#fff",
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 14,
+    gap: spacing.sm,
+    borderRadius: radii.lg,
+    paddingVertical: spacing.lg,
+    marginTop: spacing.xxl,
   },
 });

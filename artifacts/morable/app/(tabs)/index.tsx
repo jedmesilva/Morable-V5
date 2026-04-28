@@ -14,7 +14,13 @@ import { Header } from "@/components/Header";
 import { PropertyCard } from "@/components/PropertyCard";
 import { WishlistCard } from "@/components/WishlistCard";
 import { PROPERTIES, WISHLIST } from "@/constants/data";
+import { radii } from "@/constants/radii";
+import { spacing, screenPadding } from "@/constants/spacing";
+import { text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
+
+const PROPERTY_GAP = 14;
+const WISHLIST_GAP = 12;
 
 export default function HomeScreen() {
   const colors = useColors();
@@ -33,11 +39,11 @@ export default function HomeScreen() {
         <Header />
         <CreditSection />
 
-        <View style={{ height: 28 }} />
+        <View style={{ height: spacing.xxl + 4 }} />
 
         {/* Meus imóveis */}
         <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+          <Text style={[text.sectionTitle, { color: colors.foreground }]}>
             Meus imóveis
           </Text>
           <View
@@ -46,7 +52,7 @@ export default function HomeScreen() {
               { backgroundColor: colors.accentBg },
             ]}
           >
-            <Text style={[styles.countChipText, { color: colors.accent }]}>
+            <Text style={[text.labelSemi, { color: colors.accent }]}>
               {PROPERTIES.length} ativos
             </Text>
           </View>
@@ -56,14 +62,17 @@ export default function HomeScreen() {
           horizontal
           showsHorizontalScrollIndicator={false}
           decelerationRate="fast"
-          snapToInterval={propertyWidth + 14}
+          snapToInterval={propertyWidth + PROPERTY_GAP}
           snapToAlignment="start"
           contentContainerStyle={styles.carouselContent}
         >
           {PROPERTIES.map((p, i) => (
             <View
               key={p.id}
-              style={{ marginRight: i === PROPERTIES.length - 1 ? 24 : 14 }}
+              style={{
+                marginRight:
+                  i === PROPERTIES.length - 1 ? screenPadding : PROPERTY_GAP,
+              }}
             >
               <PropertyCard property={p} width={propertyWidth} />
             </View>
@@ -71,11 +80,11 @@ export default function HomeScreen() {
         </ScrollView>
 
         {/* Lista de desejos */}
-        <View style={[styles.sectionHeader, { marginTop: 24 }]}>
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
+        <View style={[styles.sectionHeader, { marginTop: spacing.xxl }]}>
+          <Text style={[text.sectionTitle, { color: colors.foreground }]}>
             Lista de desejos
           </Text>
-          <Text style={[styles.savedText, { color: colors.textMuted }]}>
+          <Text style={[text.labelSemi, { color: colors.textMuted }]}>
             {WISHLIST.length} salvos
           </Text>
         </View>
@@ -84,12 +93,12 @@ export default function HomeScreen() {
           horizontal
           showsHorizontalScrollIndicator={false}
           decelerationRate="fast"
-          snapToInterval={wishlistWidth + 12}
+          snapToInterval={wishlistWidth + WISHLIST_GAP}
           snapToAlignment="start"
           contentContainerStyle={styles.carouselContent}
         >
           {WISHLIST.map((p) => (
-            <View key={p.id} style={{ marginRight: 12 }}>
+            <View key={p.id} style={{ marginRight: WISHLIST_GAP }}>
               <WishlistCard property={p} width={wishlistWidth} />
             </View>
           ))}
@@ -102,16 +111,14 @@ export default function HomeScreen() {
               },
             ]}
           >
-            <Text
-              style={[styles.viewAllText, { color: colors.foreground }]}
-            >
+            <Text style={[text.labelSemi, { color: colors.foreground }]}>
               Ver tudo
             </Text>
             <Feather name="arrow-right" size={14} color={colors.foreground} />
           </Pressable>
         </ScrollView>
 
-        <View style={{ height: 24 }} />
+        <View style={{ height: spacing.xxl }} />
       </ScrollView>
     </View>
   );
@@ -122,49 +129,32 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scroll: {
-    paddingBottom: 20,
+    paddingBottom: spacing.xl,
   },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 24,
-    marginBottom: 16,
-  },
-  sectionTitle: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 18,
-    letterSpacing: -0.4,
+    paddingHorizontal: screenPadding,
+    marginBottom: spacing.lg,
   },
   countChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 99,
-  },
-  countChipText: {
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 13,
-  },
-  savedText: {
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 13,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: radii.pill,
   },
   carouselContent: {
-    paddingHorizontal: 24,
-    paddingVertical: 4,
+    paddingHorizontal: screenPadding,
+    paddingVertical: spacing.xs,
   },
   viewAll: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
     borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    borderRadius: radii.md,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
     alignSelf: "center",
-  },
-  viewAllText: {
-    fontFamily: "PlusJakartaSans_600SemiBold",
-    fontSize: 13,
   },
 });

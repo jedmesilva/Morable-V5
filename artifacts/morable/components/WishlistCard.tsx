@@ -10,6 +10,9 @@ import {
 } from "react-native";
 
 import type { Property } from "@/constants/data";
+import { radii } from "@/constants/radii";
+import { spacing } from "@/constants/spacing";
+import { text } from "@/constants/typography";
 import { useColors } from "@/hooks/useColors";
 
 interface Props {
@@ -17,10 +20,12 @@ interface Props {
   width: number;
 }
 
+const CARD_HEIGHT = 240;
+const HEART_SIZE = 32;
+
 export function WishlistCard({ property, width }: Props) {
   const colors = useColors();
   const [saved, setSaved] = useState(true);
-  const heart = "#e03a2e";
 
   return (
     <Pressable
@@ -36,13 +41,8 @@ export function WishlistCard({ property, width }: Props) {
       <Image source={property.img} style={styles.image} />
 
       <LinearGradient
-        colors={[
-          "rgba(0,0,0,0)",
-          "rgba(0,0,0,0.15)",
-          "rgba(0,0,0,0.55)",
-          "rgba(0,0,0,0.85)",
-        ]}
-        locations={[0, 0.45, 0.75, 1]}
+        colors={colors.imageOverlay}
+        locations={colors.imageOverlayLocations}
         style={StyleSheet.absoluteFill}
       />
 
@@ -51,26 +51,35 @@ export function WishlistCard({ property, width }: Props) {
         hitSlop={6}
         style={({ pressed }) => [
           styles.heart,
-          { opacity: pressed ? 0.7 : 1 },
+          { backgroundColor: colors.surfaceTranslucent, opacity: pressed ? 0.7 : 1 },
         ]}
       >
         <Ionicons
           name={saved ? "heart" : "heart-outline"}
           size={18}
-          color={saved ? heart : colors.textMuted}
+          color={saved ? colors.heart : colors.textMuted}
         />
       </Pressable>
 
       <View style={styles.body}>
         <View style={styles.bodyLeft}>
-          <Text style={styles.title} numberOfLines={1}>
+          <Text
+            style={[text.cardTitleSm, styles.titleSpacing, { color: colors.onImage }]}
+            numberOfLines={1}
+          >
             {property.name}
           </Text>
-          <Text style={styles.city}>{property.city}</Text>
+          <Text style={[text.caption, { color: colors.onImageSoft }]}>
+            {property.city}
+          </Text>
         </View>
         <View style={styles.bodyRight}>
-          <Text style={styles.price}>{property.creditsPerDay} cr</Text>
-          <Text style={styles.priceUnit}>por dia</Text>
+          <Text style={[text.bodyStrong, { color: colors.onImage }]}>
+            {property.creditsPerDay} cr
+          </Text>
+          <Text style={[text.microSm, styles.priceUnit, { color: colors.onImageMuted }]}>
+            por dia
+          </Text>
         </View>
       </View>
     </Pressable>
@@ -79,9 +88,9 @@ export function WishlistCard({ property, width }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 20,
+    borderRadius: radii.xxl,
     overflow: "hidden",
-    height: 240,
+    height: CARD_HEIGHT,
     position: "relative",
   },
   image: {
@@ -90,12 +99,11 @@ const styles = StyleSheet.create({
   },
   heart: {
     position: "absolute",
-    top: 12,
-    right: 12,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: "rgba(255,255,255,0.85)",
+    top: spacing.md,
+    right: spacing.md,
+    width: HEART_SIZE,
+    height: HEART_SIZE,
+    borderRadius: HEART_SIZE / 2,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -104,13 +112,13 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 16,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.lg,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-end",
-    gap: 10,
+    gap: spacing.sm + 2,
   },
   bodyLeft: {
     flex: 1,
@@ -118,27 +126,10 @@ const styles = StyleSheet.create({
   bodyRight: {
     alignItems: "flex-end",
   },
-  title: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 15,
-    letterSpacing: -0.3,
+  titleSpacing: {
     marginBottom: 3,
-    color: "#ffffff",
-  },
-  city: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 12,
-    color: "rgba(255,255,255,0.85)",
-  },
-  price: {
-    fontFamily: "PlusJakartaSans_700Bold",
-    fontSize: 14,
-    color: "#ffffff",
   },
   priceUnit: {
-    fontFamily: "PlusJakartaSans_500Medium",
-    fontSize: 10,
-    color: "rgba(255,255,255,0.8)",
     marginTop: 2,
   },
 });
