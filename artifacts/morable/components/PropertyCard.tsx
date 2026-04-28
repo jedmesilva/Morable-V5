@@ -34,44 +34,40 @@ export function PropertyCard({ property, width }: Props) {
         },
       ]}
     >
-      <View style={styles.imageWrap}>
-        <Image source={property.img} style={styles.image} />
-        <LinearGradient
-          colors={["transparent", "rgba(255,255,255,0.95)"]}
-          locations={[0.4, 1]}
-          style={StyleSheet.absoluteFill}
+      <Image source={property.img} style={styles.image} />
+
+      <LinearGradient
+        colors={[
+          "rgba(0,0,0,0)",
+          "rgba(0,0,0,0.15)",
+          "rgba(0,0,0,0.55)",
+          "rgba(0,0,0,0.85)",
+        ]}
+        locations={[0, 0.45, 0.75, 1]}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <View style={[styles.tag, { backgroundColor: tagBg }]}>
+        <Feather
+          name={isRes ? "home" : "map-pin"}
+          size={11}
+          color={tagColor}
         />
-        <View style={[styles.tag, { backgroundColor: tagBg }]}>
-          <Feather
-            name={isRes ? "home" : "map-pin"}
-            size={11}
-            color={tagColor}
-          />
-          <Text style={[styles.tagText, { color: tagColor }]}>
-            {isRes ? "Residência" : "Estadia"}
-          </Text>
-        </View>
+        <Text style={[styles.tagText, { color: tagColor }]}>
+          {isRes ? "Residência" : "Estadia"}
+        </Text>
       </View>
 
       <View style={styles.body}>
         <View style={styles.bodyLeft}>
-          <Text
-            style={[styles.title, { color: colors.foreground }]}
-            numberOfLines={1}
-          >
+          <Text style={styles.title} numberOfLines={1}>
             {property.name}
           </Text>
-          <Text style={[styles.city, { color: colors.textMuted }]}>
-            {property.city}
-          </Text>
+          <Text style={styles.city}>{property.city}</Text>
         </View>
         <View style={styles.bodyRight}>
-          <Text style={[styles.price, { color: colors.accent }]}>
-            {property.creditsPerDay} créditos
-          </Text>
-          <Text style={[styles.priceUnit, { color: colors.textMuted }]}>
-            por dia
-          </Text>
+          <Text style={styles.price}>{property.creditsPerDay} créditos</Text>
+          <Text style={styles.priceUnit}>por dia</Text>
         </View>
       </View>
     </Pressable>
@@ -82,10 +78,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 24,
     overflow: "hidden",
-  },
-  imageWrap: {
-    height: 220,
-    overflow: "hidden",
+    height: 320,
     position: "relative",
   },
   image: {
@@ -94,8 +87,8 @@ const styles = StyleSheet.create({
   },
   tag: {
     position: "absolute",
-    top: 12,
-    left: 12,
+    top: 14,
+    left: 14,
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
@@ -108,12 +101,17 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   body: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
     paddingHorizontal: 18,
-    paddingTop: 16,
+    paddingTop: 18,
     paddingBottom: 20,
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
+    alignItems: "flex-end",
+    gap: 12,
   },
   bodyLeft: {
     flex: 1,
@@ -123,21 +121,25 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "DMSans_700Bold",
-    fontSize: 17,
+    fontSize: 18,
     letterSpacing: -0.3,
     marginBottom: 3,
+    color: "#ffffff",
   },
   city: {
     fontFamily: "DMSans_500Medium",
     fontSize: 13,
+    color: "rgba(255,255,255,0.85)",
   },
   price: {
     fontFamily: "DMSans_700Bold",
     fontSize: 15,
+    color: "#ffffff",
   },
   priceUnit: {
     fontFamily: "DMSans_500Medium",
     fontSize: 11,
+    color: "rgba(255,255,255,0.8)",
     marginTop: 2,
   },
 });
