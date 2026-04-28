@@ -227,12 +227,12 @@ const styles = StyleSheet.create({
     borderRadius: 40,
   },
   name: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 22,
     letterSpacing: -0.4,
   },
   email: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
     marginTop: 4,
   },
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   planChipText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 12,
   },
   statsRow: {
@@ -262,12 +262,12 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   statNumber: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 24,
     letterSpacing: -0.6,
   },
   statLabel: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 12,
     marginTop: 4,
   },
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     marginTop: 22,
   },
   groupTitle: {
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 11,
     letterSpacing: 0.8,
     textTransform: "uppercase",
@@ -303,11 +303,11 @@ const styles = StyleSheet.create({
   },
   menuLabel: {
     flex: 1,
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 14,
   },
   menuMeta: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
     marginRight: 4,
   },
@@ -322,13 +322,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   logoutText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 14,
   },
   version: {
     textAlign: "center",
     marginTop: 18,
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 12,
   },
 });

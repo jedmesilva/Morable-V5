@@ -207,19 +207,19 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   eyebrow: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 12,
     letterSpacing: 0.6,
     textTransform: "uppercase",
   },
   title: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 28,
     letterSpacing: -0.6,
     marginTop: 4,
   },
   subtitle: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 14,
     lineHeight: 21,
     marginTop: 8,
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
     borderRadius: 99,
   },
   popularText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 11,
     color: "#1a1a18",
     letterSpacing: 0.3,
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   planName: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 20,
     letterSpacing: -0.4,
   },
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     borderRadius: 99,
   },
   currentChipText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 11,
     letterSpacing: 0.3,
     textTransform: "uppercase",
@@ -276,20 +276,20 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   priceCurrency: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 14,
   },
   price: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 38,
     letterSpacing: -1.2,
   },
   priceCadence: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 14,
   },
   credits: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
     marginTop: 6,
   },
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   featureText: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
     flex: 1,
   },
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
   },
   ctaText: {
     color: "#fff",
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 14,
   },
 });

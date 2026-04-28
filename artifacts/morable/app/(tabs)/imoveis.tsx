@@ -187,13 +187,13 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
   eyebrow: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 12,
     letterSpacing: 0.6,
     textTransform: "uppercase",
   },
   title: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 28,
     letterSpacing: -0.6,
     marginTop: 4,
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 14,
     padding: 0,
   },
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   filterText: {
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 13,
   },
   list: {
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
     paddingVertical: 60,
   },
   emptyText: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 14,
   },
 });
@@ -278,16 +278,16 @@ const rowStyles = StyleSheet.create({
     marginBottom: 4,
   },
   tagText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 10,
   },
   title: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 16,
     letterSpacing: -0.3,
   },
   city: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 12,
   },
   priceRow: {
@@ -297,11 +297,11 @@ const rowStyles = StyleSheet.create({
     marginTop: 4,
   },
   price: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 14,
   },
   priceUnit: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 11,
   },
 });

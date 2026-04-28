@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     borderRadius: 99,
   },
   tagText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 11,
   },
   body: {
@@ -120,24 +120,24 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
   },
   title: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 18,
     letterSpacing: -0.3,
     marginBottom: 3,
     color: "#ffffff",
   },
   city: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
     color: "rgba(255,255,255,0.85)",
   },
   price: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 15,
     color: "#ffffff",
   },
   priceUnit: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 11,
     color: "rgba(255,255,255,0.8)",
     marginTop: 2,

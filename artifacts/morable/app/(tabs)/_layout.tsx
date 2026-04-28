@@ -16,7 +16,7 @@ export default function TabLayout() {
         tabBarInactiveTintColor: colors.mutedForeground,
         headerShown: false,
         tabBarLabelStyle: {
-          fontFamily: "DMSans_600SemiBold",
+          fontFamily: "PlusJakartaSans_600SemiBold",
           fontSize: 10,
           letterSpacing: 0.3,
           textTransform: "uppercase",

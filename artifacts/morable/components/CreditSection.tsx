@@ -129,7 +129,7 @@ export function CreditSection() {
           </View>
           <Text style={[styles.lowText, { color: colors.mutedForeground }]}>
             Seu saldo cobre apenas{" "}
-            <Text style={{ color: colors.foreground, fontFamily: "DMSans_700Bold" }}>
+            <Text style={{ color: colors.foreground, fontFamily: "PlusJakartaSans_700Bold" }}>
               {daysLeft} dias
             </Text>{" "}
             de uso.
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   label: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
   },
   headerRight: {
@@ -228,20 +228,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   planChipText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 11,
   },
   balanceRow: {
     marginBottom: 14,
   },
   balance: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_800ExtraBold",
     fontSize: 56,
     letterSpacing: -2,
     lineHeight: 60,
   },
   balanceUnit: {
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 18,
     letterSpacing: -0.2,
   },
@@ -267,11 +267,11 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   metaStrong: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 13,
   },
   metaSoft: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 12,
   },
   lowBanner: {
@@ -288,11 +288,11 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   lowTitle: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 13,
   },
   lowText: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
     lineHeight: 20,
     marginBottom: 12,
@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
   },
   lowBtnPrimaryText: {
     color: "#fff",
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 13,
   },
   lowBtnGhost: {
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   lowBtnGhostText: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 13,
   },
   actions: {
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
   },
   btnPrimaryText: {
     color: "#fff",
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 13,
   },
   btnGhost: {
@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   btnGhostText: {
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 13,
   },
 });

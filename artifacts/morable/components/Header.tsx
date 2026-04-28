@@ -74,11 +74,11 @@ const styles = StyleSheet.create({
     borderRadius: 24,
   },
   greeting: {
-    fontFamily: "DMSans_500Medium",
+    fontFamily: "PlusJakartaSans_500Medium",
     fontSize: 13,
   },
   name: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 22,
     letterSpacing: -0.4,
   },

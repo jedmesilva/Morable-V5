@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionTitle: {
-    fontFamily: "DMSans_700Bold",
+    fontFamily: "PlusJakartaSans_700Bold",
     fontSize: 18,
     letterSpacing: -0.4,
   },
@@ -142,11 +142,11 @@ const styles = StyleSheet.create({
     borderRadius: 99,
   },
   countChipText: {
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 13,
   },
   savedText: {
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 13,
   },
   carouselContent: {
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   viewAllText: {
-    fontFamily: "DMSans_600SemiBold",
+    fontFamily: "PlusJakartaSans_600SemiBold",
     fontSize: 13,
   },
 });
