@@ -1,0 +1,43 @@
+uploads = []
+
+[[generated]]
+id = "KR2EWoGFYWfBPEyfEPd9O"
+uri = "file://artifacts/morable/assets/images/icon.png"
+type = "image"
+title = "morable app icon"
+
+[[outputs]]
+id = "OL5WpFX4gpkwYtSvlb68n"
+uri = "file://attached_assets/stock_images/apt_jardins.jpg"
+type = "image"
+title = "luxury modern apartment interior, neutral tones, sao paulo style"
+
+[[outputs]]
+id = "Am9oBbm4Yg07oi5gR0n_H"
+uri = "file://attached_assets/stock_images/studio_pinheiros.jpg"
+type = "image"
+title = "minimalist studio apartment with large windows, neutral palette"
+
+[[outputs]]
+id = "KeAMSJ8ZAMHuWd8GBP1RN"
+uri = "file://attached_assets/stock_images/casa_ipanema.jpg"
+type = "image"
+title = "beach house ipanema rio de janeiro, modern coastal architecture"
+
+[[outputs]]
+id = "fY477jsg6GZQqYcVU9Kjv"
+uri = "file://attached_assets/stock_images/cobertura_leblon.jpg"
+type = "image"
+title = "luxury penthouse rooftop terrace ocean view leblon"
+
+[[outputs]]
+id = "6JvY9C9tRdIh3zRziBeDR"
+uri = "file://attached_assets/stock_images/flat_itaim.jpg"
+type = "image"
+title = "elegant flat with minimalist furniture warm wood tones"
+
+[[outputs]]
+id = "GWd73BjJNuwgOvpFKITzx"
+uri = "file://attached_assets/stock_images/user_avatar_ana.jpg"
+type = "image"
+title = "user profile portrait woman casual smiling neutral background"
