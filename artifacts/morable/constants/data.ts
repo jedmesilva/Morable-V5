@@ -70,46 +70,69 @@ export const WISHLIST: Property[] = [
   },
 ];
 
-export interface PlanOption {
+export interface PlanV5 {
   name: string;
-  credits: number;
-  pricePerMonth: number;
-  features: string[];
-  highlight?: boolean;
+  credits: number | null;
+  priceLabel: string | null;
+  priceNum: number | null;
+  ideal: string;
 }
 
-export const PLAN_OPTIONS: PlanOption[] = [
+export const AVAILABLE_PLANS: PlanV5[] = [
   {
-    name: "Essencial",
-    credits: 4500,
-    pricePerMonth: 1290,
-    features: [
-      "1 imóvel residência",
-      "Suporte por mensagem",
-      "Reservas com até 7 dias",
-    ],
+    name: "Basic",
+    credits: 3000,
+    priceLabel: "R$ 499",
+    priceNum: 499,
+    ideal:
+      "Quando o essencial é o suficiente. Um imóvel, sem complicação, sem burocracia.",
+  },
+  {
+    name: "Essential",
+    credits: 5000,
+    priceLabel: "R$ 799",
+    priceNum: 799,
+    ideal:
+      "Estabilidade no dia a dia. Créditos para manter seu imóvel fixo com tranquilidade.",
   },
   {
     name: "Confort",
     credits: 9000,
-    pricePerMonth: 2490,
-    highlight: true,
-    features: [
-      "Até 2 imóveis residência",
-      "Estadias em qualquer cidade",
-      "Concierge dedicado",
-      "Reservas com até 30 dias",
-    ],
+    priceLabel: "R$ 1.499",
+    priceNum: 1499,
+    ideal:
+      "Sua base garantida, com espaço para se mover. Dá pra estadiar sem abrir mão do seu imóvel.",
   },
   {
-    name: "Signature",
-    credits: 18000,
-    pricePerMonth: 4690,
-    features: [
-      "Imóveis ilimitados",
-      "Coberturas e mansões",
-      "Concierge 24h",
-      "Reservas com até 90 dias",
-    ],
+    name: "Premium",
+    credits: 12000,
+    priceLabel: "R$ 1.999",
+    priceNum: 1999,
+    ideal:
+      "Mobilidade frequente sem abrir mão de casa. Libere seu imóvel quando viajar e cubra a estadia com os créditos.",
+  },
+  {
+    name: "Elite",
+    credits: 30000,
+    priceLabel: "R$ 4.999",
+    priceNum: 4999,
+    ideal:
+      "Mais de um lugar para chamar de seu. Residência fixa, estadias simultâneas — ou dois imóveis rodando ao mesmo tempo.",
+  },
+  {
+    name: "Ultra",
+    credits: 60000,
+    priceLabel: "R$ 9.999",
+    priceNum: 9999,
+    ideal:
+      "Sem endereço fixo por escolha. Múltiplos imóveis, cidades diferentes, total liberdade de movimento.",
+  },
+  {
+    name: "Personalizado",
+    credits: null,
+    priceLabel: null,
+    priceNum: null,
+    ideal:
+      "Seu estilo de vida não cabe num plano padrão. Monte exatamente o que você precisa.",
   },
 ];
